@@ -6,7 +6,7 @@
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyDTGcBvzv7PaCYyU4TyAWdpzR8hZLCLm0P75NXCdS557h2YH1bacTmumOwX-WNSNg/exec';
 // ══════════════════════════════════════════════════
 
-const ADMIN_CODE = '0000'; // ← 원하는 관리자 코드로 변경
+const ADMIN_CODE = '0111'; // ← 원하는 관리자 코드로 변경
 
 // ── CoE 공식 점수 눈금: 0~5는 1단위, 6~7은 0.5단위, 7~8은 0.25단위 ──
 const VALID_SCORES = [0, 1, 2, 3, 4, 5, 6, 6.5, 7, 7.25, 7.5, 7.75, 8];
