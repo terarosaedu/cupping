@@ -1,224 +1,311 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<title>TERAROSA 커핑 세션</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"/>
-<link rel="stylesheet" href="style.css"/>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 초급 커핑</title>
+<meta name="claude:search" content="커핑 수업을 따라가는 모바일 웹앱. 커핑 순서 튜토리얼과 브레이크 타이머, CoE 커핑 폼 8개 항목 점수를 넣으면 100점 만점 총점이 계산되는 3종 샘플 평가, 10가지 커피를 컵 번호와 연결해 보는 블라인드 맞추기 탭이 있다. 남색 바탕과 빨간 포인트의 깔끔한 앱 화면.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#11161e);--card:light-dark(#fff,#1b2330);--ink:light-dark(#18202b,#eef1f5);--sub:light-dark(#5d6672,#9aa5b3);--line:light-dark(#e3e0db,#2a3442);--navy:#1a2330;--red:#c8202f;--soft:light-dark(#fbeaec,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.muted{color:var(--sub);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<!-- ── HEADER ── -->
-<header class="site-header">
-  <img class="logo-img" src="logo.png" alt="TERAROSA"/>
-  <div class="header-subtitle">Cupping Session</div>
+<style>
+header{background:var(--navy);color:#fff;padding:18px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header h1{font-size:30px;line-height:1.05;margin:4px 0 2px;letter-spacing:-.5px}
+header .brand{font-weight:800;font-size:13px;letter-spacing:.5px;opacity:.85}
+header p{margin:0 0 14px;color:#b9c3d0;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+nav button{background:none;border:0;color:#b9c3d0;padding:10px 4px 12px;border-bottom:3px solid transparent;font-weight:600;font-size:15px;line-height:1.25;min-height:56px}
+nav button small{display:block;font-weight:500;font-size:12px;opacity:.8}
+nav button[aria-selected=true]{color:#fff;border-color:var(--red)}
+.bar{position:relative}
+</style>
+<div class="bar">
+<header>
+ <div class="wrap">
+  <div class="top"><span class="brand">TERAROSA</span><span class="muted" style="color:#b9c3d0">교육서비스팀</span></div>
+  <h1>2026 초급 커핑</h1>
+  <p>교안을 따라 순서대로 진행해요. 기록은 내 폰에만 저장돼요.</p>
+  <nav role="tablist">
+   <button role="tab" id="t1" data-tab="p1">기초 커핑<small>2교시 · 튜토리얼</small></button>
+   <button role="tab" id="t2" data-tab="p2">품질 평가<small>3교시 · 샘플 3종</small></button>
+   <button role="tab" id="t3" data-tab="p3">제품 맞추기<small>4교시 · 10종</small></button>
+  </nav>
+ </div>
 </header>
+</div>
 
-<main>
+<style>
+main{padding:18px 0 60px}
+section[hidden]{display:none}
+.head{margin:4px 0 14px}
+.goal{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.goal b{color:#ff8a94;font-size:13px;display:block}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.spec b{display:block;font-size:20px;line-height:1.2}
+.spec span{font-size:13px;color:var(--sub)}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.timer .t{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;flex:1}
+.timer.done{background:var(--soft);border-color:var(--red)}
+.timer.done .t{color:var(--red)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps .ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-weight:800;font-size:15px}
+.steps li.on .ck{background:var(--red);border-color:var(--red);color:#fff}
+.steps li.on h3{text-decoration:line-through;color:var(--sub)}
+.steps li.next{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.steps h3{margin:2px 0 2px;font-size:17px}
+.steps h3 em{font-style:normal;font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
+.steps p{margin:0;font-size:15px;color:var(--sub)}
+.notes{display:grid;gap:10px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+.eti{display:grid;gap:6px;margin:0;padding-left:20px;font-size:15px}
+</style>
+<main class="wrap">
 
-  <!-- ══════════════ 1. 세션 입력 ══════════════ -->
-  <section id="section-session" class="section active">
+<section id="p1" role="tabpanel">
+ <div class="head"><h2>기초 커핑 실습</h2><div class="muted">1인 1종 · 11:00–11:30 · 단계를 마칠 때마다 동그라미를 눌러요</div></div>
+ <div class="goal"><b>GOAL</b>한 가지 커피로 커핑 프로토콜 전 과정을 직접 따라 해 본다</div>
+ <div class="spec">
+  <div><b>1 : 18</b><span>커피 : 물</span></div>
+  <div><b>8.25g · 150ml</b><span>기준량 (최대 12g · 250ml)</span></div>
+  <div><b>95–97℃</b><span>끓기 직전의 물</span></div>
+  <div><b>중간보다 가늘게</b><span>분쇄도</span></div>
+ </div>
+ <div class="card timer" id="timer">
+  <div><div class="muted">브레이크 타이머</div><div class="t" id="tt">4:00</div></div>
+  <button class="btn pri" id="tgo">시작</button>
+  <button class="btn" id="trs">리셋</button>
+ </div>
+ <ol class="steps" id="steps"></ol>
+ <div class="card" style="margin-bottom:14px">
+  <h2 style="font-size:18px">온도별 기록</h2>
+  <div class="muted" style="margin-bottom:10px">점수보다 먼저, 느낀 것을 말로 적어 봐요. 플레이버 휠의 안쪽 큰 범주에서 바깥쪽으로 좁혀 가요.</div>
+  <div class="notes">
+   <label class="f">DRY · CRUST · BREAK 향 차이<textarea id="n0"></textarea></label>
+   <label class="f">뜨거울 때<textarea id="n1"></textarea></label>
+   <label class="f">미지근할 때<textarea id="n2"></textarea></label>
+   <label class="f">식었을 때<textarea id="n3"></textarea></label>
+  </div>
+ </div>
+ <div class="card">
+  <h2 style="font-size:18px">커핑 에티켓</h2>
+  <ul class="eti"><li>모든 샘플은 블라인드로 커핑한다</li><li>샘플을 옮길 때마다 스푼을 헹군다</li><li>커핑할 때는 포커페이스를 유지한다</li><li>같은 순서, 같은 속도로 진행한다</li></ul>
+ </div>
+</section>
 
-    <div class="card">
-      <div class="card-title">세션 정보</div>
-      <div class="card-subtitle">한 세션의 모든 샘플에 공통 적용됩니다</div>
-      <div class="field-row">
-        <div class="field">
-          <label>이름 *</label>
-          <input type="text" id="s_name" placeholder="본인 이름" oninput="renderSampleTabs()"/>
-        </div>
-        <div class="field">
-          <label>날짜 *</label>
-          <input type="date" id="s_date"/>
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label>라운드 (선택)</label>
-          <input type="text" id="s_round" placeholder="예: 1라운드"/>
-        </div>
-        <div class="field">
-          <label>테이블 번호 (선택)</label>
-          <input type="text" id="s_table" placeholder="예: 3번 테이블"/>
-        </div>
-      </div>
-    </div>
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:12px;position:sticky;top:6px;z-index:4;box-shadow:0 4px 14px rgb(0 0 0 / .08)}
+.seg button{border:0;background:none;border-radius:10px;min-height:56px;font-weight:700;font-size:16px;line-height:1.2}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button[aria-pressed=true] small{color:#c5ced9}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.total .n{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.total .n small{font-size:18px;opacity:.7;font-weight:600}
+.total .g{text-align:right;font-size:14px;color:#c5ced9}
+.total .g b{display:block;color:#fff;font-size:17px}
+.items{display:grid;gap:8px;margin-bottom:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.it .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.it h3{margin:0;font-size:16px}
+.it h3 span{font-weight:500;font-size:13px;color:var(--sub);margin-left:4px}
+.it .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--red)}
+.it.unset .v{color:var(--sub)}
+.it p{margin:0 0 6px;font-size:13px;color:var(--sub)}
+.ctl{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.ctl button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--red);height:44px;margin:0}
+.it.unset input[type=range]{opacity:.45}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);padding:0 52px;margin-top:-6px}
+.hml{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--sub)}
+.hml button{min-width:44px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+.hml button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--sub);font-weight:500}
+.cmp tr:last-child td{font-weight:800;font-size:18px;border:0}
+.cmp .hi{color:var(--red);font-weight:700}
+.guide{display:grid;gap:4px;font-size:14px;margin-top:10px}
+.guide div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+</style>
+<section id="p2" role="tabpanel" hidden>
+ <div class="head"><h2>품질별 커핑 실습</h2><div class="muted">1인 3종 블라인드 · 12:30–13:30 · 디펙트는 제외하고 8개 항목만 채점해요</div></div>
+ <div class="seg" id="seg"></div>
+ <div class="total"><div><div style="font-size:13px;color:#c5ced9" id="tlab">샘플 1 총점</div><div class="n" id="tot">–<small> / 100</small></div></div><div class="g" id="grade"><b>0 / 8 항목</b>모두 채점하면 등급이 나와요</div></div>
+ <div class="items" id="items"></div>
+ <div class="card" style="margin-bottom:12px"><label class="f">이 샘플 메모 (로스팅 컬러 · 아로마 · 기억할 점)<textarea id="memo"></textarea></label></div>
+ <div class="card" style="margin-bottom:12px">
+  <h2 style="font-size:18px">세 샘플 비교</h2>
+  <div class="muted" style="margin-bottom:6px">항목별로 가장 높은 점수를 빨간색으로 표시해요</div>
+  <table class="cmp" id="cmp"></table>
+ </div>
+ <div class="card" style="margin-bottom:12px">
+  <h2 style="font-size:18px">점수 기준</h2>
+  <div class="muted">항목 점수: 4 Defect · 5 Commercial · 6 Specialty · 7 Exceptional · 8 Optimum<br>눈금: 0–5 1점, 6–7 0.5점, 7–8 0.25점 단위</div>
+  <div class="guide" id="guide"></div>
+ </div>
+ <button class="btn" id="rst2" style="width:100%">품질 평가 기록 모두 지우기</button>
+</section>
 
-    <div class="card">
-      <div class="card-title">샘플 <span id="sampleCountLabel" style="color:var(--gray-400); font-weight:400;"></span></div>
-      <div class="card-subtitle">탭을 눌러 샘플을 전환하며 입력하세요</div>
-      <div class="sample-tabbar" id="sampleTabbar"></div>
-      <div class="bulk-add-row">
-        <input type="number" id="bulkAddCount" min="1" max="30" value="15" />
-        <button type="button" class="btn-ghost-sm" onclick="bulkAddSamples()">빈 샘플 한번에 추가</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">전체 요약</div>
-      <div style="overflow-x:auto;">
-        <table class="summary-table" id="summaryTable"></table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">현재 샘플 — <span id="activeSampleLabel">Sample 1</span></div>
-      <div class="field">
-        <label>원두명 / 샘플명 *</label>
-        <input type="text" id="c_bean" placeholder="예: 에티오피아 예가체프 G1" oninput="onCurrentFieldChange('bean', this.value)"/>
-      </div>
-      <div class="field">
-        <label>원산지</label>
-        <input type="text" id="c_origin" placeholder="예: 에티오피아" oninput="onCurrentFieldChange('origin', this.value)"/>
-      </div>
-      <div class="field">
-        <label>Roast Color</label>
-        <input type="text" id="c_roast" placeholder="예: Medium, 균일함" oninput="onCurrentFieldChange('roast', this.value)"/>
-      </div>
-      <div class="field">
-        <label>Aroma — Dry</label>
-        <textarea id="c_aroma_dry" oninput="onCurrentFieldChange('aromaDry', this.value)"></textarea>
-      </div>
-      <div class="field">
-        <label>Aroma — Crust</label>
-        <textarea id="c_aroma_crust" oninput="onCurrentFieldChange('aromaCrust', this.value)"></textarea>
-      </div>
-      <div class="field">
-        <label>Aroma — Break</label>
-        <textarea id="c_aroma_break" oninput="onCurrentFieldChange('aromaBreak', this.value)"></textarea>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">채점 항목</div>
-      <div class="card-subtitle">0~5는 1점 단위, 6~7은 0.5점 단위, 7~8은 0.25점 단위로 이동합니다. 숫자를 탭하면 눈금표가 열립니다.</div>
-      <div id="scoreItems"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">결점 (Taint / Fault)</div>
-      <div class="card-subtitle">차감점수 = 개수 × 강도(1~3) × 4, 여러 개 등록 가능</div>
-      <div id="defectRows"></div>
-      <button type="button" class="btn-add-defect" onclick="addDefectRow()">+ 결점 추가</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title">자유 메모</div>
-      <div class="field">
-        <textarea id="c_notes" style="min-height:70px;" oninput="onCurrentFieldChange('notes', this.value)" placeholder="향미 키워드, 인상적인 노트"></textarea>
-      </div>
-    </div>
-
-    <div class="score-summary">
-      <div class="section-label" style="color:var(--gray-400);">현재 샘플 최종 점수</div>
-      <div class="final" id="sumFinal">36.00</div>
-      <div class="grade" id="sumGrade">—</div>
-      <div class="breakdown" id="sumBreakdown">8항목 합계 0.00 − 결점차감 0.00 + 36</div>
-    </div>
-
-    <button type="button" class="btn-ghost-sm" style="width:100%; margin-bottom:10px;" onclick="removeCurrentSample()">이 샘플 삭제</button>
-    <button class="btn-primary" id="submitBtn" onclick="submitSession()">세션 전체 저장</button>
-  </section>
-
-  <!-- ══════════════ 2. 내 이력 ══════════════ -->
-  <section id="section-history" class="section">
-    <div class="card">
-      <div class="card-title">내 커핑 이력</div>
-      <div class="field">
-        <label>이름</label>
-        <input type="text" id="h_name" placeholder="본인 이름을 입력하세요"/>
-      </div>
-      <div class="filter-row">
-        <input type="text" id="h_bean" placeholder="원두명 검색"/>
-        <input type="date" id="h_dateFrom"/>
-        <input type="date" id="h_dateTo"/>
-      </div>
-      <button class="btn-secondary" onclick="loadHistory()">조회하기</button>
-    </div>
-    <div class="card" id="historyResultCard" style="display:none;">
-      <div class="card-title">조회 결과 <span id="historyCount" style="color:var(--gray-400); font-weight:400;"></span></div>
-      <div class="note-list" id="historyList"></div>
-    </div>
-  </section>
-
-  <!-- ══════════════ 3. 관리자 ══════════════ -->
-  <section id="section-admin" class="section">
-    <div id="adminGate" class="card">
-      <div class="card-title">관리자 인증</div>
-      <div class="field">
-        <label>관리자 코드</label>
-        <input type="text" id="a_code" placeholder="코드 입력" onkeydown="if(event.key==='Enter') checkAdminCode()"/>
-      </div>
-      <button class="btn-secondary" onclick="checkAdminCode()">확인</button>
-      <div id="a_codeError" style="color:var(--red); font-size:12px; margin-top:8px; display:none;">코드가 올바르지 않습니다</div>
-    </div>
-
-    <div id="adminContent" style="display:none;">
-      <div class="card">
-        <div class="card-title">전체 기록 조회</div>
-        <div class="filter-row">
-          <input type="text" id="ad_name" placeholder="이름 검색"/>
-          <input type="text" id="ad_bean" placeholder="원두명 검색"/>
-        </div>
-        <div class="filter-row">
-          <input type="date" id="ad_dateFrom"/>
-          <input type="date" id="ad_dateTo"/>
-        </div>
-        <button class="btn-secondary" onclick="loadAdmin()">전체 조회</button>
-      </div>
-      <div class="card" id="adminResultCard" style="display:none;">
-        <div class="card-title">결과 <span id="adminCount" style="color:var(--gray-400); font-weight:400;"></span></div>
-        <div class="admin-table-wrap">
-          <table class="admin-table" id="adminTable"></table>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .2s}
+.cups{display:grid;gap:8px;margin-bottom:12px}
+.cup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start}
+.cup .no{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.cup.set .no{background:var(--red)}
+.pick{width:100%;text-align:left;min-height:48px;border-radius:10px;border:1px dashed var(--line);background:var(--bg);padding:8px 12px;font-weight:600;font-size:15px;line-height:1.3}
+.cup.set .pick{border-style:solid;border-color:var(--red)}
+.pick.empty{color:var(--sub);font-weight:500}
+.cup input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:16px;min-height:44px}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0 / .45);display:grid;align-items:end;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;max-width:720px;width:100%;margin:0 auto}
+.sheet h3{margin:0 0 10px;font-size:18px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:15px;line-height:1.3;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.opts button small{color:var(--sub);font-size:12px;flex:none}
+.opts button.cur{border-color:var(--red);background:var(--soft);font-weight:700}
+.opts .grp{font-size:12px;color:var(--sub);font-weight:700;margin:8px 0 2px}
+</style>
+<section id="p3" role="tabpanel" hidden>
+ <div class="head"><h2>테라로사 제품 커핑</h2><div class="muted">13:30–14:30 · 컵 번호를 누르고 어떤 커피인지 연결해요. 정답은 수업 끝에 공개해요</div></div>
+ <div class="goal"><b>GOAL</b>매일 판매하는 커피를 같은 기준으로 다시 맛보고, 고객에게 전할 언어를 찾는다</div>
+ <div class="muted" id="cnt">0 / 10 연결</div>
+ <div class="prog"><i id="bar"></i></div>
+ <div class="cups" id="cups"></div>
+ <button class="btn" id="rst3" style="width:100%">제품 맞추기 기록 모두 지우기</button>
+ <div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="shh"><h3 id="shh">컵 1은 어떤 커피일까?</h3><div class="opts" id="opts"></div><button class="btn" id="clr" style="width:100%;margin-top:10px">연결 해제</button></div></div>
+</section>
 
 </main>
 
-<!-- ── NAV ── -->
-<nav class="nav-bar">
-  <button class="nav-item active" data-section="session" onclick="showSection('session', this)">
-    <span class="nav-icon">☕</span>세션입력
-  </button>
-  <button class="nav-item" data-section="history" onclick="showSection('history', this)">
-    <span class="nav-icon">📖</span>내 이력
-  </button>
-  <button class="nav-item" data-section="admin" onclick="showSection('admin', this)">
-    <span class="nav-icon">🗂️</span>관리자
-  </button>
-</nav>
+<script>
+{
+const K='terarosa-cupping-2026';
+let S={tab:'p1',steps:[],notes:['','','',''],cur:0,samp:[{},{},{}],cups:Array(10).fill(null),cmemo:Array(10).fill('')};
+try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const hot=window.claude?.hot;if(hot?.data&&hot.data.samp)S=Object.assign(S,hot.data);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}hot?.snapshot?.(()=>S)};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-<!-- ── 프리셋 그리드 오버레이 ── -->
-<div class="preset-overlay hidden" id="presetOverlay">
-  <div class="preset-sheet">
-    <h4 id="presetTitle">점수 선택</h4>
-    <div class="preset-grid" id="presetGrid"></div>
-    <button class="preset-close" onclick="closePresetOverlay()">닫기</button>
-  </div>
-</div>
+/* tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const setH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.bar').offsetHeight+'px');
+function show(id){S.tab=id;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));['p1','p2','p3'].forEach(p=>$(p).hidden=p!==id);save();scrollTo({top:0})}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
+addEventListener('resize',setH);
 
-<!-- ── 상세보기 모달 ── -->
-<div class="modal-overlay hidden" id="detailModal">
-  <div class="modal-box">
-    <h3 id="detailTitle">-</h3>
-    <div class="sub" id="detailSub">-</div>
-    <canvas id="detailRadar" width="400" height="300"></canvas>
-    <div id="detailTrendWrap" style="display:none; margin-top:16px;">
-      <div class="section-label">같은 원두 점수 추이</div>
-      <canvas id="detailTrend" width="400" height="180"></canvas>
-    </div>
-    <div id="detailNotes" style="margin-top:14px; font-size:13px; white-space:pre-wrap;"></div>
-    <button class="modal-close" onclick="closeDetailModal()">닫기</button>
-  </div>
-</div>
+/* tab 1 */
+const STEPS=[
+ ['세팅','','분쇄한 커피 8.25g을 커핑잔에 담는다. 샘플마다 같은 양, 같은 분쇄도.'],
+ ['DRY','','갈린 커피의 향을 맡는다. 컵을 코 가까이 대고 숨을 깊게 들이쉰다.'],
+ ['POUR','타이머 시작','95–97℃ 물을 커핑잔에 가득 붓는다. 붓자마자 위의 브레이크 타이머를 켠다.'],
+ ['CRUST','','커피가 물과 만나며 위에 생긴 막에서 올라오는 향을 맡는다.'],
+ ['BREAK','4분 후','스푼으로 막을 깨며 아래 추출액의 향을 맡는다. 코를 컵 가까이.'],
+ ['SKIMMING','','두 스푼으로 거품을 걷어낸다. 모든 컵을 같은 순서, 같은 속도로.'],
+ ['CUPPING','약 45분','스푼으로 떠서 강하게 흡입(슬러핑)한다. 뜨거울 때, 미지근할 때, 식었을 때 변화를 본다.'],
+ ['기록','','아래 온도별 기록 칸에 느낀 것을 적는다. 스푼은 샘플을 옮길 때마다 헹군다.']];
+function rSteps(){const nx=STEPS.findIndex((_,i)=>!S.steps[i]);
+ $('steps').innerHTML=STEPS.map((s,i)=>`<li class="${S.steps[i]?'on':''}${i===nx?' next':''}"><button class="ck" data-i="${i}" aria-pressed="${!!S.steps[i]}" aria-label="${s[0]} 완료">${S.steps[i]?'✓':i+1}</button><div><h3>${s[0]}${s[1]?`<em>${s[1]}</em>`:''}</h3><p>${s[2]}</p></div></li>`).join('')}
+$('steps').onclick=e=>{const b=e.target.closest('.ck');if(!b)return;const i=+b.dataset.i;S.steps[i]=!S.steps[i];if(i===2&&S.steps[i]&&!run)go();rSteps();save()};
+S.notes.forEach((v,i)=>{const t=$('n'+i);t.value=v;t.oninput=()=>{S.notes[i]=t.value;save()}});
 
-<div class="toast" id="toast"></div>
+let left=240,run=null,end=0;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));$('tt').textContent=fmt(left);if(!left){clearInterval(run);run=null;$('timer').classList.add('done');$('tt').textContent='BREAK!';$('tgo').textContent='시작';try{navigator.vibrate?.([300,150,300])}catch(e){}}}
+function go(){if(run){clearInterval(run);run=null;$('tgo').textContent='계속';return}if(!left)left=240;$('timer').classList.remove('done');end=Date.now()+left*1000;run=setInterval(tick,250);$('tgo').textContent='일시정지';tick()}
+$('tgo').onclick=go;
+$('trs').onclick=()=>{clearInterval(run);run=null;left=240;$('tt').textContent='4:00';$('tgo').textContent='시작';$('timer').classList.remove('done')};
 
-<script src="app.js"></script>
+/* tab 2 */
+const VALS=[0,1,2,3,4,5,6,6.5,7,7.25,7.5,7.75,8];
+const ITEMS=[
+ ['clean','클린컵','Clean Cup','깨끗함 정도. 결점의 풍미가 없고 투명한가'],
+ ['sweet','단맛','Sweetness','잘 익은 체리를 수확해 가공을 잘했는가'],
+ ['acid','신맛','Acidity','커피에 생기를 주는 산의 품질 (강도는 점수 X)',1],
+ ['mouth','마우스필','Mouthfeel','입 안의 촉감과 바디의 품질 (강도는 점수 X)',1],
+ ['flavor','풍미','Flavor','그 커피만이 가진 기본 특성'],
+ ['after','후미','After-taste','삼키거나 뱉은 뒤 남는 감각과 지속성'],
+ ['bal','밸런스','Balance','두 가지 이상 속성의 조화'],
+ ['over','총평','Overall','앞의 평가를 바탕으로 한 최종 총평']];
+const GR=[[90,'Presidential Award · Best of the Best'],[87,'Cup of Excellence Selection'],[85,'National Award Selection'],[80,'Specialty'],[75,'Not specialty'],[0,'Defect / Low quality']];
+const grade=t=>GR.find(g=>t>=g[0])[1];
+const calc=s=>{const v=ITEMS.map(it=>s[it[0]]).filter(x=>x!=null);return{n:v.length,sum:v.reduce((a,b)=>a+b,0)}};
+const f2=x=>(+x.toFixed(2)).toString();
+$('guide').innerHTML=['90 이상','87 – 89.99','85 – 86.99','80 – 84.99','75 – 79.99','75 미만'].map((r,i)=>`<div><span>${r}</span><b>${GR[i][1]}</b></div>`).join('');
+
+function rSeg(){$('seg').innerHTML=[0,1,2].map(i=>{const c=calc(S.samp[i]);return`<button aria-pressed="${S.cur===i}" data-i="${i}">샘플 ${i+1}<small>${c.n===8?f2(c.sum+36)+'점':c.n+' / 8'}</small></button>`}).join('')}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;save();rAll();$('seg').scrollIntoView({block:'nearest'})};
+
+function rItems(){const s=S.samp[S.cur];
+ $('items').innerHTML=ITEMS.map(([k,ko,en,d,hml])=>{const v=s[k],idx=v==null?6:VALS.indexOf(v);
+  return`<div class="it${v==null?' unset':''}" data-k="${k}"><div class="row"><h3>${ko}<span>${en}</span></h3><div class="v">${v==null?'–':f2(v)}</div></div><p>${d}</p>
+  <div class="ctl"><button data-d="-1" aria-label="${ko} 낮추기">−</button><input type="range" min="0" max="12" step="1" value="${idx}" aria-label="${ko} 점수"><button data-d="1" aria-label="${ko} 올리기">+</button></div>
+  <div class="ticks"><span>0</span><span>4</span><span>6</span><span>7</span><span>8</span></div>
+  ${hml?`<div class="hml">강도 ${['H','M','L'].map(x=>`<button data-h="${x}" aria-pressed="${s[k+'I']===x}">${x}</button>`).join('')}</div>`:''}</div>`}).join('');
+ $('memo').value=s.memo||''}
+function setV(k,v){S.samp[S.cur][k]=v;save();const el=document.querySelector(`.it[data-k=${k}]`);el.classList.remove('unset');el.querySelector('.v').textContent=f2(v);el.querySelector('input').value=VALS.indexOf(v);rTot()}
+$('items').addEventListener('input',e=>{if(e.target.type!=='range')return;setV(e.target.closest('.it').dataset.k,VALS[+e.target.value])});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.closest('.it'),k=it.dataset.k,s=S.samp[S.cur];
+ if(b.dataset.h){s[k+'I']=s[k+'I']===b.dataset.h?null:b.dataset.h;save();it.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',s[k+'I']===x.dataset.h));return}
+ const cur=s[k]==null?6:VALS.indexOf(s[k]),n=s[k]==null?6:Math.min(12,Math.max(0,cur+ +b.dataset.d));setV(k,VALS[n])});
+$('memo').oninput=()=>{S.samp[S.cur].memo=$('memo').value;save()};
+
+function rTot(){const c=calc(S.samp[S.cur]);$('tlab').textContent=`샘플 ${S.cur+1} 총점`;
+ $('tot').innerHTML=`${c.n?f2(c.sum+36):'–'}<small> / 100</small>`;
+ $('grade').innerHTML=c.n===8?`<b>${grade(c.sum+36)}</b>8개 항목 합계 ${f2(c.sum)} + 36`:`<b>${c.n} / 8 항목</b>${c.n?'채점 중 (지금까지 합계 + 36)':'모두 채점하면 등급이 나와요'}`;
+ rSeg();rCmp()}
+function rCmp(){const rows=ITEMS.map(([k,ko])=>{const vs=[0,1,2].map(i=>S.samp[i][k]),mx=Math.max(...vs.filter(x=>x!=null));
+  return`<tr><td>${ko}</td>${vs.map(v=>`<td class="${v!=null&&v===mx&&vs.filter(x=>x!=null).length>1?'hi':''}">${v==null?'–':f2(v)}</td>`).join('')}</tr>`}).join('');
+ const tots=[0,1,2].map(i=>{const c=calc(S.samp[i]);return c.n===8?f2(c.sum+36):'–'});
+ $('cmp').innerHTML=`<thead><tr><th>항목</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>${rows}<tr><td>총점</td>${tots.map(t=>`<td>${t}</td>`).join('')}</tr></tbody>`}
+function rAll(){rItems();rTot()}
+const ask=(btn,msg,fn)=>{if(btn.dataset.sure){fn();btn.textContent=msg;delete btn.dataset.sure;return}btn.dataset.sure=1;const o=btn.textContent;btn.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=o}},3000)};
+$('rst2').onclick=e=>ask(e.target,'품질 평가 기록 모두 지우기',()=>{S.samp=[{},{},{}];S.cur=0;save();rAll()});
+
+/* tab 3 */
+const COF=[
+ ['블렌드',['어센틱 블렌드','안녕, 새해 블렌드','홀리데이 에티오피아 블렌드','슬리피캣 디카페인 블렌드']],
+ ['싱글 오리진',['과테말라 우에우에테낭고 알레한드로 부르봉 워시드','에티오피아 리무 아가로 토착종 워시드','에티오피아 시다마 하마쇼 토착종 워시드','에티오피아 예가체페 아리차 토착종 워시드','파나마 보케테 호세 카투라 워시드','파나마 보케테 호세 게이샤 워시드']]];
+let open=-1;
+function rCups(){const n=S.cups.filter(Boolean).length;$('cnt').textContent=`${n} / 10 연결`;$('bar').style.width=n*10+'%';
+ $('cups').innerHTML=S.cups.map((c,i)=>`<div class="cup${c?' set':''}"><div class="no">${i+1}</div><div><button class="pick${c?'':' empty'}" data-i="${i}">${c?esc(c):'눌러서 커피 연결하기'}</button><input id="cm${i}" data-i="${i}" placeholder="향미 메모 (예: 베리, 밝은 산미)" value="${esc(S.cmemo[i]||'')}"></div></div>`).join('')}
+$('cups').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;open=+b.dataset.i;rOpts();$('sheet').hidden=false});
+$('cups').addEventListener('input',e=>{if(e.target.dataset.i==null)return;S.cmemo[+e.target.dataset.i]=e.target.value;save()});
+function rOpts(){$('shh').textContent=`컵 ${open+1}은 어떤 커피일까?`;
+ $('opts').innerHTML=COF.map(([g,l])=>`<div class="grp">${g}</div>`+l.map(n=>{const at=S.cups.indexOf(n);return`<button data-n="${esc(n)}" class="${at===open?'cur':''}"><span>${esc(n)}</span>${at>-1&&at!==open?`<small>컵 ${at+1}에 연결됨</small>`:''}</button>`}).join('')).join('')}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n,at=S.cups.indexOf(n);if(at>-1)S.cups[at]=at===open?null:S.cups[open];if(at!==open)S.cups[open]=n;save();rCups();close()};
+$('clr').onclick=()=>{S.cups[open]=null;save();rCups();close()};
+const close=()=>{$('sheet').hidden=true;open=-1};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
+$('rst3').onclick=e=>ask(e.target,'제품 맞추기 기록 모두 지우기',()=>{S.cups=Array(10).fill(null);S.cmemo=Array(10).fill('');save();rCups()});
+
+rSteps();rAll();rCups();show(S.tab||'p1');setH();
+hot?.snapshot?.(()=>S);
+}
+</script>
 </body>
 </html>
